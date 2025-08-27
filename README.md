@@ -7,9 +7,8 @@
 
 **Goals of the Case Study:** Develop a logistic regression model to assign lead scores ranging from 0 to 100, enabling the company to target potential leads effectively. A higher score indicates a hot lead with a higher likelihood of conversion, while a lower score suggests a cold lead less likely to convert. Ensure the model is adaptable to address any additional challenges that the company may present in the future. 
 
-**Outcome:** Provide a well-documented Jupyter notebook featuring the logistic regression model, conversion predictions, and evaluation metrics. 
-
-**More about the Repo:**
-- Includes a Word document with solutions to all presented problems, insights, and recommendations.
+**Outcome:** 
+- Includes Jupyter notebook (python code) featuring the logistic regression model, conversion predictions, and evaluation metrics. 
+- Includes a Word document with solutions to all possible problems, insights, and recommendations.
 - Includes a Presentation outlining the overall analysis approach
 - Includes a Brief 500-word summary report detailing the project's progression and key learnings.

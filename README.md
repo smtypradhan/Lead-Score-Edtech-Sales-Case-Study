@@ -1,4 +1,4 @@
-# 🎯 ML for eCommerce Lead Scoring
+# 🎯 Lead Scoring Case Study
 **Logistic Regression · Feature Engineering · GLM · RFE · VIF · scikit-learn · statsmodels**
 
 [![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
@@ -16,20 +16,6 @@ X Education, an online course platform, generates thousands of leads but struggl
 This project builds an end-to-end **machine learning lead scoring system** using Logistic Regression to assign each lead a score between 0–100, reflecting its probability of conversion. High-scoring leads ("Hot Leads") are prioritized for immediate follow-up, enabling the sales team to work smarter and dramatically improve conversion outcomes.
 
 **The result:** A final model achieving **92.89% accuracy**, **AUC-ROC of 0.97**, **91.8% precision**, and **89.3% recall** on a dataset of ~9,000 leads — well exceeding the CEO's 80% conversion target.
-
----
-
-## 📂 Repository Structure
-
-```
-ML_for_eCommerce_Leads_Scoring/
-│
-├── 1__Jupyter_Notebook__python_code__Lead_Scoring_Case_Study.ipynb  # Full ML pipeline
-├── 2__Problems__Insights__Recommendation_for_Lead_Scoring.pdf       # Scenario analysis & strategy
-├── 3__Presentation-Lead_Scoring_Case_Study.pdf                      # Stakeholder presentation deck
-├── 4__Summary-Lead_Scoring_Case_Study.pdf                           # Executive summary
-└── README.md
-```
 
 ---
 

@@ -1,4 +1,4 @@
-# 🎯 Lead Scoring Case Study
+# 🎯 Lead Scoring Edtech Sales Case Study
 **Logistic Regression · Feature Engineering · GLM · RFE · VIF · scikit-learn · statsmodels**
 
 [![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)

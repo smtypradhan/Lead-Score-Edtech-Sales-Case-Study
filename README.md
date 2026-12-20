@@ -10,6 +10,33 @@
 
 ---
 
+## 📑 Table of Contents
+
+1. [Version 2: leak-free, cross-validated, explainable](#version-2)
+2. [Project Overview](#project-overview) *(Version 1)*
+3. [Problem Statement](#problem-statement)
+4. [Technical Approach](#technical-approach)
+   - [Data Cleaning & Preprocessing](#data-cleaning)
+   - [Exploratory Data Analysis (EDA)](#eda)
+   - [Feature Engineering & Data Preparation](#feature-engineering)
+   - [Model Building — Iterative Logistic Regression (GLM)](#model-building)
+   - [Final Model — Logistic Equation](#final-model)
+   - [Model Evaluation](#model-evaluation)
+5. [Key Insights & Business Recommendations](#insights)
+   - [Top Predictors of Conversion](#positive-predictors)
+   - [Top Predictors of Non-Conversion](#negative-predictors)
+   - [Scenario-Based Sales Strategy](#sales-strategy)
+6. [Tech Stack](#tech-stack)
+7. [Getting Started](#getting-started)
+   - [Prerequisites](#prerequisites)
+   - [Run the Notebook](#run-notebook)
+8. [Results Summary](#results-summary)
+9. [Author](#author)
+10. [License](#license)
+
+---
+
+<a id="version-2"></a>
 ## 🆕 Version 2: leak-free, cross-validated, explainable
 
 Revisiting this project, I found that the v1 model's 0.97 AUC was inflated by **target leakage**: its strongest features were `Tags` that the sales team types in *after* calling a lead. Version 2 rebuilds the model using only what is known when a lead arrives.
@@ -37,6 +64,7 @@ The original Version 1 work below is kept as it was, for comparison.
 
 ---
 
+<a id="project-overview"></a>
 ## 📌 Project Overview
 
 X Education, an online course platform, generates thousands of leads but struggled with a **~30% lead conversion rate** — far below its target of **80%**. The business challenge: the sales team was spending equal time on all leads, most of which would never convert.
@@ -47,6 +75,7 @@ This project builds an end-to-end **machine learning lead scoring system** using
 
 ---
 
+<a id="problem-statement"></a>
 ## 🧠 Problem Statement
 
 | Metric | Value |
@@ -61,8 +90,10 @@ Without a prioritization mechanism, the sales team contacted all leads indiscrim
 
 ---
 
+<a id="technical-approach"></a>
 ## 🔬 Technical Approach
 
+<a id="data-cleaning"></a>
 ### 1. Data Cleaning & Preprocessing
 
 The raw dataset contained 37 columns and ~9,000 records with significant missing data and noise:
@@ -75,6 +106,7 @@ The raw dataset contained 37 columns and ~9,000 records with significant missing
 
 After cleaning: **30 columns retained**, no records dropped for missingness below 40% threshold.
 
+<a id="eda"></a>
 ### 2. Exploratory Data Analysis (EDA)
 
 **Univariate Analysis:**
@@ -91,12 +123,14 @@ After cleaning: **30 columns retained**, no records dropped for missingness belo
 - `Page Views Per Visit` negatively correlated with `Converted` (-0.005) — minimal direct signal.
 - `Total Time Spent on Website` retained as the primary behavioral engagement feature.
 
+<a id="feature-engineering"></a>
 ### 3. Feature Engineering & Data Preparation
 
 - **Dummy encoding**: Converted all categorical variables into binary dummy variables → dataset expanded to **81 columns**.
 - **Feature scaling**: Applied `StandardScaler` to numerical features (`TotalVisits`, `Total Time Spent on Website`, `Page Views Per Visit`) to normalize scale disparities before GLM fitting.
 - **Train/Test split**: 70% training / 30% test, stratified.
 
+<a id="model-building"></a>
 ### 4. Model Building — Iterative Logistic Regression (GLM)
 
 Used `statsmodels.GLM` with `Binomial` family (logit link) for interpretable coefficient analysis. Feature selection was performed iteratively across **9 model versions** using two complementary techniques:
@@ -111,6 +145,7 @@ Used `statsmodels.GLM` with `Binomial` family (logit link) for interpretable coe
 
 **Final Model (Model 9):** 12 variables + 1 constant. All p-values = 0. All VIF values within acceptable range.
 
+<a id="final-model"></a>
 ### 5. Final Model — Logistic Equation
 
 ```
@@ -131,6 +166,7 @@ Lead Score ∝
 
 Lead scores (0–100) were computed from predicted probabilities: `Lead Score = round(probability × 100)`.
 
+<a id="model-evaluation"></a>
 ### 6. Model Evaluation
 
 #### Training Set Performance
@@ -166,8 +202,10 @@ The slight drop from train → test confirms the model generalizes well without 
 
 ---
 
+<a id="insights"></a>
 ## 📊 Key Insights & Business Recommendations
 
+<a id="positive-predictors"></a>
 ### Top Predictors of Conversion (Positive Coefficients)
 
 1. **Tags: Lost to EINS** (coeff: 10.98) — Leads previously lost to a competitor who re-engage show the highest conversion signal.
@@ -177,12 +215,14 @@ The slight drop from train → test confirms the model generalizes well without 
 5. **Total Time Spent on Website** — Website engagement is a reliable behavioral conversion proxy.
 6. **SMS Sent as Last Activity** — Indicates recent engagement; SMS-responsive leads convert at higher rates.
 
+<a id="negative-predictors"></a>
 ### Top Predictors of Non-Conversion (Negative Coefficients)
 
 - **Occupation: Other** (coeff: -3.73) — Ambiguous occupational context correlates with low conversion.
 - **Last Activity: Email Bounced** (coeff: -1.81) — Invalid or unreachable contact.
 - **Tags: Ringing** (coeff: -1.17) — Unresponsive on calls; low priority.
 
+<a id="sales-strategy"></a>
 ### Scenario-Based Sales Strategy
 
 **Scenario 1 — Aggressive Mode (Intern Season):** When the team scales up, focus all outreach on Working Professionals, high website engagement leads, SMS-responsive leads, and management specialization tracks (Finance, HR, Marketing, Operations Management). Introduce time-limited enrollment incentives to accelerate decisions.
@@ -191,6 +231,7 @@ The slight drop from train → test confirms the model generalizes well without 
 
 ---
 
+<a id="tech-stack"></a>
 ## 🛠️ Tech Stack
 
 | Category | Tools |
@@ -205,14 +246,17 @@ The slight drop from train → test confirms the model generalizes well without 
 
 ---
 
+<a id="getting-started"></a>
 ## 🚀 Getting Started
 
+<a id="prerequisites"></a>
 ### Prerequisites
 
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn statsmodels jupyter
 ```
 
+<a id="run-notebook"></a>
 ### Run the Notebook
 
 ```bash
@@ -225,6 +269,7 @@ The notebook is self-contained and runs sequentially from data loading through m
 
 ---
 
+<a id="results-summary"></a>
 ## 📈 Results Summary
 
 - ✅ Converted a **30% baseline conversion rate** into a model targeting **80%+** — exceeding the CEO's goal
@@ -236,6 +281,7 @@ The notebook is self-contained and runs sequentially from data loading through m
 
 ---
 
+<a id="author"></a>
 ## 👤 Author
 
 **Smty Pradhan**
@@ -244,6 +290,7 @@ MS Data Analytics | Touro Graduate School of Technology
 
 ---
 
+<a id="license"></a>
 ## 📄 License
 
 This project is for educational and portfolio purposes.

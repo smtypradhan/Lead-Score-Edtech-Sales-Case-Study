@@ -6,6 +6,34 @@
 [![statsmodels](https://img.shields.io/badge/statsmodels-GLM-green)](https://www.statsmodels.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter)](https://jupyter.org/)
 [![Status](https://img.shields.io/badge/Status-Complete-brightgreen)]()
+[![Version](https://img.shields.io/badge/Version-2.0-E8833A)](version-2/)
+
+---
+
+## 🆕 Version 2: leak-free, cross-validated, explainable
+
+Revisiting this project, I found that the v1 model's 0.97 AUC was inflated by **target leakage**: its strongest features were `Tags` that the sales team types in *after* calling a lead. Version 2 rebuilds the model using only what is known when a lead arrives.
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| Features | Included sales-entered `Tags` | Only what is known when the lead arrives |
+| Preprocessing | Done before the train/test split | Inside a scikit-learn `Pipeline`, fit on training folds only |
+| Validation | One split, training-set headline | 5-fold stratified CV plus an untouched test set |
+| Models | Logistic regression | Logistic regression vs XGBoost |
+| Explainability | Global coefficients | SHAP reasons for every lead |
+| Test AUC | 0.976 (leaky) | **0.868** (honest), 5-fold CV 0.881 |
+
+**Business result:** calling the top 20% of scored leads converts at about **86%**, versus a 38.5% baseline; the top 30% converts at about 79%.
+
+**Files in [`version-2/`](version-2/):**
+- [`Lead_Scoring_v2.ipynb`](version-2/Lead_Scoring_v2.ipynb): the full v2 notebook (cleaning, Pipeline, CV, XGBoost, lift, calibration, SHAP)
+- [`Presentation V2 Lead Scoring.pdf`](<version-2/Presentation V2 Lead Scoring.pdf>): 14-slide deck on what I found and how I fixed it
+- [`requirements.txt`](version-2/requirements.txt): library versions for the v2 notebook
+- [`figures/`](version-2/figures/): SHAP and calibration charts
+
+To run it: `pip install -r version-2/requirements.txt`, put `Leads.csv` (the X Education dataset) next to the notebook, and run all cells.
+
+The original Version 1 work below is kept as it was, for comparison.
 
 ---
 
